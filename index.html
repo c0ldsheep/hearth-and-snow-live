@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-release="web-preview">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c130f">
+  <meta name="description" content="An interactive winter wallpaper with a warm cabin and a snowy village.">
+  <title>Hearth &amp; Snow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/wall-clock.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/cabin.webp">
+</head>
+<body data-scene="room" data-fit="auto">
+  <main id="wallpaper" aria-label="Hearth and Snow live wallpaper">
+    <div class="backdrop"></div>
+    <div id="stage">
+      <section id="room" class="scene" aria-label="Grandma’s cabin">
+        <img class="painting" src="assets/cabin.webp" alt="An old wooden cabin with a shelf full of colorful yarn, a snowy window, a hearth and a patchwork bed">
+        <img class="lever-stone" src="assets/lever-stone.webp" alt="">
+        <img class="lever-handle" src="assets/lever-handle.webp" alt="">
+        <div class="room-shade"></div>
+        <div class="lamp-dark"></div>
+        <div class="lamp-glow"></div>
+        <div class="flame-glow"></div>
+        <canvas class="weather" id="room-weather" aria-hidden="true"></canvas>
+        <canvas id="fire" aria-hidden="true"></canvas>
+        <img id="granny" class="figure granny" src="assets/granny.webp" alt="">
+        <img id="granny-pause" class="figure granny" alt="" hidden>
+        <canvas id="granny-motion" class="figure granny" aria-hidden="true"></canvas>
+        <canvas id="crochet" aria-hidden="true"></canvas>
+        <img id="sleeping-granny" class="figure sleeping-granny" src="assets/granny-sleep.webp" alt="" hidden>
+        <img id="cat" class="figure cat" src="assets/cat-sit.webp" alt="">
+        <canvas id="cat-bowl" class="figure bowl" width="123" height="59" aria-hidden="true"></canvas>
+        <button id="food-spot" class="hotspot" type="button" data-action="cat" aria-label="Marmalade’s food bowl"></button>
+        <canvas id="cat-motion" class="figure cat" aria-hidden="true" hidden></canvas>
+        <span class="yarn-ball" aria-hidden="true"></span>
+        <img id="visitor" class="figure visitor" src="assets/visitor-mabel.webp" alt="" hidden>
+        <canvas id="granny-chat" class="figure granny chat-figure" aria-hidden="true"></canvas>
+        <canvas id="visitor-chat" class="figure visitor chat-figure" aria-hidden="true"></canvas>
+        <p id="chat-caption" role="status" hidden></p>
+        <button class="hotspot shelf" type="button" data-action="projects" aria-label="Yarn shelf and crochet projects"></button>
+        <button class="hotspot chair" type="button" data-action="granny" aria-label="Spend time with Grandma"></button>
+        <button class="hotspot cat-spot" type="button" data-action="cat" aria-label="Care for Marmalade the cat"></button>
+        <button class="hotspot lever" type="button" data-action="fire" aria-label="Toggle fireplace"></button>
+        <button class="hotspot lamp" type="button" data-action="lamp" aria-label="Toggle lantern"></button>
+        <button class="hotspot door" type="button" data-action="village" aria-label="Open the door to the village"></button>
+        <button class="hotspot stool" type="button" data-action="room-menu" aria-label="Open room settings from the plant stand"></button>
+        <button class="hotspot bed" type="button" data-action="granny" aria-label="Grandma’s bedtime"></button>
+      </section>
+      <section id="village" class="scene" aria-label="Snowy village" tabindex="-1" inert>
+        <div id="village-map">
+          <img class="painting" src="assets/village.webp" alt="Fresh snow on the village path, with lanterns glowing outside Grandma’s cabin">
+          <button class="hotspot porch" type="button" data-action="home" aria-label="Enter Grandma’s cabin"></button>
+          <button class="hotspot reader-house" type="button" data-action="visit-reader" aria-label="Visit the grandfather’s cottage"></button>
+          <div id="village-lane" class="village-lane">
+            <img class="painting" src="assets/village-lane.webp" alt="A snowy Alpine lane between a bakery cottage and a family chalet">
+            <button class="hotspot bakery-house" type="button" data-action="visit-bakery" aria-label="Visit the bakery cottage"></button>
+            <button class="hotspot family-house" type="button" data-action="visit-family" aria-label="Visit the family chalet"></button>
+          </div>
+        </div>
+        <div class="village-shade"></div>
+      </section>
+      <section id="neighbor" class="scene" aria-label="A village home" inert>
+        <img id="neighbor-art" class="painting" alt="">
+        <img id="grandpa-tea" class="painting" alt="" aria-hidden="true">
+        <canvas id="house-actors" class="painting" width="940" height="529" aria-hidden="true"></canvas>
+        <canvas id="house-tv" width="128" height="140" aria-hidden="true"></canvas>
+        <div class="house-dark" aria-hidden="true"></div>
+        <button id="house-lamp" class="hotspot" aria-label="Toggle the room lamp" aria-pressed="true" type="button"></button>
+        <button id="house-screen" class="hotspot" aria-label="Turn the television on or off" aria-pressed="true" type="button" hidden></button>
+        <span class="neighbor-light" aria-hidden="true"></span>
+        <span class="neighbor-steam" aria-hidden="true"></span>
+        <button id="neighbor-door" class="hotspot" type="button" data-action="village" aria-label="Return to the village lane"></button>
+      </section>
+      <div id="wall-clock" class="clock" aria-label="Wall clock">
+        <span class="clock-case">
+          <span class="clock-dial" aria-hidden="true">
+            <span id="clock-numbers"></span>
+            <span id="hour-hand" class="clock-hand"></span>
+            <span id="minute-hand" class="clock-hand"></span>
+            <span class="clock-pin"></span>
+          </span>
+          <time id="clock" class="visually-hidden"></time>
+        </span>
+      </div>
+    </div>
+    <canvas id="play-snow" class="painting" aria-hidden="true"></canvas>
+    <div class="edge-light" aria-hidden="true"></div>
+    <p id="caption" class="visually-hidden" role="status"></p>
+    <section id="snow-demo-window" hidden aria-label="Practice window">
+      <header><span>Snow practice window</span><button type="button" data-snow-dismiss="minimize" aria-label="Minimize practice window">−</button><button type="button" data-snow-dismiss="close" aria-label="Close practice window">×</button></header>
+      <p>Click just above the roof three times to build a snowman. Then minimize this window.</p>
+    </section>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-header"><h2 id="panel-title"></h2><button id="close-panel" class="icon-button" type="button" aria-label="Close panel">×</button></div>
+      <div id="panel-content"></div>
+    </dialog>
+  </main>
+  <script src="world-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="village.js" defer></script>
+  <script src="dialogue.js" defer></script>
+  <script src="characters.js" defer></script>
+  <script src="living-rooms.js" defer></script>
+  <script src="snow-light.js" defer></script>
+  <script src="snow-weather.js" defer></script>
+  <script src="snow-play.js" defer></script>
+  <script src="effects.js" defer></script>
+</body>
+</html>
